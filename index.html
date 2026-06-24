@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-id="th-modified">Výročí Terča a Luky</title>
+    <style>
+.anniversary-date {
+    font-size: 50px;
+    font-weight: bold;
+    color: #ff1493;
+}
+
+.pulse-heart {
+    display: inline-block;
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.4);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+        body { 
+            font-family: 'Courier New', Courier, monospace; 
+            background-image: url('https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExcTB2ZHVqZWhib3lqbG15YXRrbzRqbGNvZXIzdWY4cDR0eTI0NzBsbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/W1hd3uXRIbddu/giphy.gif'); /* Gif s líbající kočkou */
+            background-repeat: repeat;
+            background-size: 200px; /* Velikost jednoho gify dlaždice */
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            color: #333; 
+        }
+
+        .main-container { 
+            background: rgba(255, 255, 255, 0.95); /* Poloprůhledné pozadí, aby vynikly gify */
+            padding: 30px; 
+            border-radius: 25px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3); 
+            text-align: center; 
+            max-width: 500px; 
+            width: 90%; 
+            border: 5px solid #ffb6c1; /* Růžový okraj */
+        }
+
+        /* Styl tlačítek pro přepínání obsahu */
+        .tab-buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+        }
+
+        .tab-button {
+            background-color: #ffb6c1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+        }
+
+        .tab-button:hover, .tab-button.active {
+            background-color: #ff69b4; /* Tmavší růžová při hoveru a aktivní záložce */
+        }
+
+        /* Styl pro veřejný obsah */
+        #public-content {
+            display: block;
+            text-align: left;
+        }
+
+        /* Styl pro přihlašovací box k tajnému obsahu */
+        #login-box {
+            display: none; /* Skryté, dokud se neklikne na záložku */
+        }
+
+        /* Styl pro samotný tajný obsah */
+        #secret-content {
+            display: none;
+            text-align: left;
+        }
+
+        /* Společné styly pro formulářové prvky */
+        input[type="password"] { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 15px 0; 
+            border: 2px solid #ffb6c1; 
+            border-radius: 10px; 
+            box-sizing: border-box; 
+            font-size: 16px; 
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .unlock-button { 
+            background-color: #ff69b4; 
+            color: white; 
+            border: none; 
+            padding: 12px 20px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            width: 100%; 
+            transition: background 0.3s; 
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+        }
+
+        .unlock-button:hover { 
+            background-color: #d11a62; 
+        }
+
+        .error { 
+            color: #e74c3c; 
+            margin-top: 10px; 
+            display: none; 
+            font-size: 14px; 
+        }
+
+        h1, h2 { color: #ff1493; text-align: center; }
+        p { line-height: 1.6; }
+        .hidden { display: none !important; }
+    </style>
+<meta property="og:title" content="Výročí Terča a Luky" data-id="th-modified" > </head>
+<body>
+
+<div class="main-container">
+    <div class="tab-buttons">
+        <button class="tab-button active" id="tab1-btn" onclick="showPublic()">Kontrola platnosti poukazu</button>
+        <button class="tab-button" id="tab2-btn" onclick="prepareSecret()">Přihlášení pro zaměstnance</button>
+    </div>
+
+    <div id="public-content">
+    <div style="text-align:center; margin-bottom:20px;">
+    <div class="anniversary-date">
+        <span class="pulse-heart">❤️</span>
+        27.6.2026
+        <span class="pulse-heart">❤️</span>
+    </div>
+
+    <div style="font-size:32px; font-weight:bold; color:#ff69b4; margin-top:10px;">
+        Šťastný výročí!
+    </div>
+</div>
+
+    <h1>AHOJ LÁSKO 🐾</h1>
+    <p>Vítej na naší speciální stránce. Jsem rád, že jsi naskenovala ten QR kód!</p>
+    <p>Můžeš se tu rozhlédnout po kočičkách kolem. Klikni na záložku výše, pokud chceš vidět něco víc... ale budeš potřebovat heslo.</p>
+    <p style="text-align: center; font-size: 30px;">Tvůj poukaz je samozřejmě platný a je jediný na světě! 🐱💋🐱</p>
+</div>
+
+    <div id="login-box">
+        <h2>🔒 Vstup do tajné zóny</h2>
+        <p>Tento obsah je jen pro vyvolené. Zadej tajné heslo.</p>
+        <input type="password" id="password" placeholder="Zadej heslo">
+        <button class="unlock-button" onclick="checkPassword()">Odemknout</button>
+        <p class="error" id="error-msg">Tohle bohužel není správně, lásko!💋 </p>
+    </div>
+
+    <div id="secret-content">
+        <h1>🎉 Gratuluji! Odemčeno! 🎉</h1>
+        <p>Úspěšně jsi prolomila moji šifru k našemu prvnímu výročí! </p>
+        <p>TADY už nic víc nenajdeš, ale někde třeba ještě jo...</p>
+        <p style="text-align: center; font-size: 30px;">🎁🔑🐱</p>
+    </div>
+</div>
+
+<script>
+    const passwordTrefa = "datum"; // Tady si můžeš změnit heslo
+
+    function showPublic() {
+        // Skryje tajnou sekci a přihlašování, ukáže veřejnou
+        document.getElementById('public-content').style.display = 'block';
+        document.getElementById('login-box').style.display = 'none';
+        document.getElementById('secret-content').style.display = 'none';
+
+        // Upraví vzhled tlačítek
+        document.getElementById('tab1-btn').classList.add('active');
+        document.getElementById('tab2-btn').classList.remove('active');
+        document.getElementById('error-msg').style.display = 'none'; // Skryje chybu, pokud tam byla
+    }
+
+    function prepareSecret() {
+        // Skryje veřejnou a tajnou sekci, ukáže přihlašování
+        document.getElementById('public-content').style.display = 'none';
+        document.getElementById('login-box').style.display = 'block';
+        document.getElementById('secret-content').style.display = 'none';
+
+        // Upraví vzhled tlačítek
+        document.getElementById('tab1-btn').classList.remove('active');
+        document.getElementById('tab2-btn').classList.add('active');
+        document.getElementById('password').value = ''; // Vymaže pole s heslem
+    }
+
+    function checkPassword() {
+        const input = document.getElementById('password').value;
+
+        if (input === passwordTrefa) {
+            // Správné heslo: Ukáže tajný obsah a skryje přihlašování
+            document.getElementById('login-box').style.display = 'none';
+            document.getElementById('secret-content').style.display = 'block';
+            document.getElementById('error-msg').style.display = 'none';
+        } else {
+            // Špatné heslo: Ukáže chybu
+            document.getElementById('error-msg').style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>
